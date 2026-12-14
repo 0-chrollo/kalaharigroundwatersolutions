@@ -29,15 +29,28 @@ a{text-decoration:none}
 
 /* Nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;transition:background .3s,box-shadow .3s}
-.nav.scrolled,.nav.menu-open{background:#ff6a00}
+.nav.scrolled,.nav.menu-open{background:#ffffff}
 .nav.scrolled{box-shadow:0 3px 14px rgba(0,0,0,.28)}
 .nav-inner{display:flex;align-items:center;gap:10px;max-width:1100px;height:65px;margin:0 auto;padding:0 14px 0 20px}
-.nav-logo{display:flex;align-items:center;gap:8px;margin-right:auto;color:#fff;font:700 22px/1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.5px}
-.nav-logo img{height:2rem;width:auto}
+
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:8px;margin-right:auto;
+  color:#fff;font:700 22px/1 'Barlow Condensed',Arial,sans-serif;
+  letter-spacing:.5px;
+}
+.nav-logo img{
+  background-color: rgba(255, 255, 255, 0.26);
+  padding: 12px;
+  border-radius: 22px;
+  height:1.6rem;
+  width:auto;
+}
 
 /* Burger */
 .nav-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}
-.nav-burger span{height:3px;background:#fff;border-radius:2px;transition:transform .3s,opacity .25s}
+.nav-burger span{height:3px;background:#27a9ff;border-radius:2px;transition:transform .3s,opacity .25s}
 .nav-burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .nav-burger.open span:nth-child(2){opacity:0}
 .nav-burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
@@ -201,6 +214,182 @@ body{margin:0;
 
 
 
+
+<style>
+
+
+/* ===== ABOUT + CALCULATOR ===== */
+.ab{
+
+  padding:25px 20px;
+  color:#0b2a4a;
+  font-family:'Hanken Grotesk';
+}
+.ab *{box-sizing:border-box}
+.ab-wrap{
+  display:grid;
+  gap:40px;
+  max-width:1180px;
+  margin:0 auto;
+}
+
+.ab-tag{display:inline-block;margin-bottom:16px;padding:6px 14px;border-radius:20px;background:#dff0fc;color:#1b6fb0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.ab h2{margin:0 0 20px;font-size:clamp(34px,6vw,56px);font-weight:500;line-height:1.05;letter-spacing:-.02em}
+.ab-info p{max-width:520px;margin:0 0 28px;color:#41566b;font-size:18px;line-height:1.6}
+.ab-points{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.ab-points li{display:flex;align-items:flex-start;gap:14px;font-size:18px;font-weight:500;line-height:1.4}
+.ab-points i{margin-top:3px;color:#2f9be0;font-size:20px}
+
+/* Calculator card */
+.calc{padding:15px;border-radius:22px;background:#fff;box-shadow:0 12px 48px rgba(11,42,74,.1)}
+.calc h3{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #e6eef6}
+.lbl b{display:block;font-size:16px;font-weight:600}
+.lbl span{color:#1b6fb0;font-size:13px;font-weight:600}
+.stp{display:flex;align-items:center;gap:4px}
+.stp button{flex:none;width:36px;height:36px;border:2px solid #dbe7f1;border-radius:50%;background:#fff;color:#1b6fb0;font-size:19px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.stp button:not(:disabled):hover{border-color:#2f9be0;background:#2f9be0;color:#fff}
+.stp button:disabled{opacity:.35;cursor:not-allowed}
+.num{display:flex;align-items:center;width:88px;padding-right:10px;border:2px solid #dbe7f1;border-radius:10px;background:#f4f8fc;cursor:text;transition:border-color .2s,background .2s}
+.num:hover{border-color:#b9d6ee}
+.num:focus-within{border-color:#2f9be0;background:#fff}
+.num input{flex:1;width:100%;min-width:0;padding:4px 4px 4px 8px;border:0;background:transparent;color:#0b2a4a;font:700 20px 'Hanken Grotesk',Arial,sans-serif;text-align:right;outline:0;-moz-appearance:textfield}
+.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{margin:0;-webkit-appearance:none}
+.num em{margin-left:3px;color:#5b6f82;font-size:14px;font-style:normal;font-weight:600}
+.hint{margin:2px 0 0;color:#5b6f82;font-size:13px}
+
+/* Total */
+.total{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding:20px;border-radius:16px;background:linear-gradient(160deg,#1864af,#0a5e9e);color:#fff}
+.total small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.total strong{display:block;margin-top:4px;font-size:40px;font-weight:700;line-height:1;white-space:nowrap}
+.sum{margin-top:6px;color:#b9d3ea;font-size:13px}
+.wa{display:flex;flex:1;align-items:center;justify-content:center;gap:10px;min-width:190px;padding:15px 18px;border-radius:40px;background:#1cb454;color:#e9eef2;font-size:16px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
+.wa:hover{background:#3ee27c;transform:translateY(-2px)}
+.wa i{font-size:21px}
+.note{margin:12px 0 0;color:#6a7d8f;font-size:12px;line-height:1.5}
+
+@media(min-width:960px){
+  .ab{
+    padding:90px 24px;
+  }
+  .ab-wrap{grid-template-columns:1fr 460px;gap:56px;align-items:start}
+  .calc{padding:24px}
+}
+</style>
+
+
+<section class="ab" id="cal">
+  <div class="ab-wrap">
+
+    <div class="ab-info">
+      <h2>Clean water, from drilling to drinking.</h2>
+      <p>Letco Solutions drills boreholes and treats water for homes and businesses across Gauteng, North West and Mpumalanga. You get a clear estimate up front, and we confirm the final price in your quote.</p>
+      <ul class="ab-points">
+        <li><i class="fa-solid fa-droplet"></i>Borehole drilling from R350 per metre</li>
+        <li><i class="fa-solid fa-droplet"></i>Water purification and treatment</li>
+        <li><i class="fa-solid fa-droplet"></i>Small rig available for tight access</li>
+        <li><i class="fa-solid fa-droplet"></i>Serving Gauteng, North West and Mpumalanga</li>
+      </ul>
+    </div>
+
+    <div class="calc">
+      <h3>Estimate your borehole cost</h3>
+
+      <div class="row">
+        <div class="lbl"><b>Drilling depth</b><span>R350 per metre</span></div>
+        <div class="stp">
+          <button type="button" class="step" data-t="depth" data-d="-5" aria-label="Drill 5 m less">&minus;</button>
+          <div class="num"><input type="number" id="depth" value="40" min="0" inputmode="numeric" aria-label="Drilling depth in metres"><em>m</em></div>
+          <button type="button" class="step" data-t="depth" data-d="5" aria-label="Drill 5 m more">+</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="lbl"><b>Steel casing</b><span>R600 per metre</span></div>
+        <div class="stp">
+          <button type="button" class="step" data-t="steel" data-d="-1" aria-label="Less steel casing">&minus;</button>
+          <div class="num"><input type="number" id="steel" value="6" min="0" inputmode="numeric" aria-label="Steel casing in metres"><em>m</em></div>
+          <button type="button" class="step" data-t="steel" data-d="1" aria-label="More steel casing">+</button>
+        </div>
+      </div>
+
+      <div class="row" style="border-bottom:0">
+        <div class="lbl"><b>PVC casing</b><span>R150 per metre</span></div>
+        <div class="stp">
+          <button type="button" class="step" data-t="pvc" data-d="-1" aria-label="Less PVC casing">&minus;</button>
+          <div class="num"><input type="number" id="pvc" value="0" min="0" inputmode="numeric" aria-label="PVC casing in metres"><em>m</em></div>
+          <button type="button" class="step" data-t="pvc" data-d="1" aria-label="More PVC casing">+</button>
+        </div>
+      </div>
+
+      <p class="hint" id="hint"></p>
+
+      <div class="total">
+        <div>
+          <small>Estimated total</small>
+          <strong id="total">R0</strong>
+          <div class="sum" id="sum"></div>
+        </div>
+        <a href="#" class="wa" id="wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</a>
+      </div>
+      <p class="note">Drilling and casing only. The final price depends on your site and ground conditions, and we confirm it in your quote.</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var fmt=function(n){return 'R'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
+  var WA='27783782121';
+
+  function calc(fix){
+    var d=Math.max(0,+$('depth').value||0);
+    var s=Math.min(d,Math.max(0,+$('steel').value||0));
+    var p=Math.min(d-s,Math.max(0,+$('pvc').value||0));
+    if(fix){$('depth').value=d;$('steel').value=s;$('pvc').value=p}
+    $('hint').textContent='Casing: '+(s+p)+' m of '+d+' m used (steel + PVC)';
+    document.querySelectorAll('.step[data-d="1"]').forEach(function(b){b.disabled=(s+p)>=d});
+
+    var dc=d*350,sc=s*600,pc=p*150,t=dc+sc+pc;
+    $('total').textContent=fmt(t);
+
+    var sum='Drilling '+fmt(dc);
+    if(s)sum+=' + Steel '+fmt(sc);
+    if(p)sum+=' + PVC '+fmt(pc);
+    $('sum').textContent=sum;
+
+    var msg='Hi Letco Solutions, I would like a quote for a borehole. Drilling: '+d+' m.';
+    if(s)msg+=' Steel casing: '+s+' m.';
+    if(p)msg+=' PVC casing: '+p+' m.';
+    msg+=' Estimated total: '+fmt(t)+'.';
+    $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  }
+
+  ['depth','steel','pvc'].forEach(function(i){
+    var el=$(i);
+    el.addEventListener('focus',function(){el.select()});
+    el.addEventListener('input',function(){
+      if(i!=='depth'){
+        var d=+$('depth').value||0,o=Math.min(d,+$(i==='steel'?'pvc':'steel').value||0);
+        if(+el.value>d-o)el.value=Math.max(0,d-o);
+      }
+      calc(false);
+    });
+    el.addEventListener('change',function(){calc(true)});
+  });
+  document.querySelectorAll('.step').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=$(b.dataset.t);
+      el.value=Math.max(0,(+el.value||0)+ +b.dataset.d);
+      calc(true);
+    });
+  });
+  calc(true);
+})();
+</script>
 
 
 
