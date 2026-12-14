@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalaharo Groundwater Solutions | Boreholde Drilling Services</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+a{text-decoration:none}
+
+/* Buttons */
+.btn{display:inline-block;padding:14px 30px;border:2px solid transparent;border-radius:25px;background:#ff6a00;color:#fff;font-size:17px;font-weight:600;line-height:1.2;white-space:nowrap;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px);background:#021a29}
+
+.btn-sm{
+  padding:5px 10px;
+  border:3px solid #769fb7;
+  border-radius:17px;
+  background: #148fd6;
+  color:#ebebeb;
+  font-size:15px;
+
+}
+.btn-sm:hover{background:#000;color:#ff6a00}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;transition:background .3s,box-shadow .3s}
+.nav.scrolled,.nav.menu-open{background:#ff6a00}
+.nav.scrolled{box-shadow:0 3px 14px rgba(0,0,0,.28)}
+.nav-inner{display:flex;align-items:center;gap:10px;max-width:1100px;height:65px;margin:0 auto;padding:0 14px 0 20px}
+.nav-logo{display:flex;align-items:center;gap:8px;margin-right:auto;color:#fff;font:700 22px/1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.5px}
+.nav-logo img{height:2rem;width:auto}
+
+/* Burger */
+.nav-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}
+.nav-burger span{height:3px;background:#fff;border-radius:2px;transition:transform .3s,opacity .25s}
+.nav-burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* Mobile menu */
+.nav-menu{position:absolute;top:64px;left:0;right:0;display:flex;flex-direction:column;max-height:0;padding:0 20px;overflow:hidden;visibility:hidden;background:#101317;transition:max-height .35s,padding .35s,visibility 0s linear .35s}
+.nav-menu.open{max-height:320px;padding:6px 20px 16px;visibility:visible;transition:max-height .35s,padding .35s,visibility 0s}
+.nav-menu a{padding:14px 0;border-bottom:1px solid rgba(255,119,0,.064);color:#fff;transition:color .2s,padding-left .2s}
+.nav-menu a:last-child{border-bottom:0}
+.nav-menu a:hover{padding-left:6px;color:#ff6a00}
+
+/* Desktop */
+@media(min-width:960px){
+  .nav-inner{gap:28px;padding:0 20px}
+  .nav-burger{display:none}
+  .nav-logo{margin-right:0;gap:10px;font-size:32px}
+  .nav-menu{position:static;flex-direction:row;gap:30px;max-height:none;margin-left:auto;padding:0;overflow:visible;visibility:visible;background:none}
+  .nav-menu a{padding:0;border:0}
+  .nav-menu a:hover{padding-left:0}
+}
+</style>
+</head>
+
+<body id="top">
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo" aria-label="WorkMark home">
+      <img src="kalogo1.png" alt="" width="36" height="36">
+      <span></span>
+    </a>
+
+    <nav class="nav-menu" id="navMenu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+
+    <a href="contact.html" class="btn btn-sm nav-cta">Get A Quote <i class="fa-solid fa-angles-right"></i></a>
+
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+    
+(function () {
+  var nav = document.getElementById('nav'),
+      burger = document.getElementById('navBurger'),
+      menu = document.getElementById('navMenu');
+
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    burger.classList.toggle('open', open);
+    nav.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 10); }
+
+  burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setMenu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 960) setMenu(false); });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+body{margin:0;
+}
+
+.hero{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:40px;
+  min-height:65svh;
+  padding:110px 20px 40px;
+  background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.6)),url('drilll2.webp') center/cover no-repeat;
+  color:#fff;
+
+}
+.hero-text{max-width:760px;margin:0 auto 0 0}
+.hero h1{margin:0 0 18px;font:700 clamp(40px,9vw,84px)/1.05 'Barlow Condensed',Arial,sans-serif}
+.hero p{max-width:520px;margin:0;font:400 clamp(16px,2.4vw,20px)/1.6 'Barlow',Arial,sans-serif;color:#e8e8e8}
+.hero-btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.hero-btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1.2 'Barlow',Arial,sans-serif;color:#fff;text-decoration:none;transition:.2s}
+.hero-quote{
+  padding:10px 25px;
+  background-color: #148fd6;;
+  border:3px solid #87bdda;
+  border-radius:25px;
+}
+.hero-quote:hover{background:#ff6a00}
+.hero-est i{color:#0790d9;transition:transform .2s}
+.hero-est:hover i{transform:translateX(5px)}
+
+@media(min-width:960px){
+  .hero{padding:140px max(40px,calc((100% - 1100px)/2)) 60px}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Thatching, Decking &amp; Roof Conversions Built to Last.</h1>
+    <p>Quality craftsmanship for homes, lodges and businesses across the Eastern Cape.</p>
+  </div>
+
+  <div class="hero-btns">
+    <a href="contact.html" class="hero-btn hero-quote">Get A Quote</a>
+    <a href="#cal" class="hero-btn hero-est">Quick Estimate <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
