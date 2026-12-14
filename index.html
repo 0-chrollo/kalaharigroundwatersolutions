@@ -555,5 +555,277 @@ body{margin:0;
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== Kalahari Service Areas section: paste where you want it ===== -->
+
+<!-- Leaflet CSS (required, load once on the page) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<!-- Fonts (optional, remove if your site already has its own) -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* Variables are scoped to this section only, so nothing else on your site is affected */
+.kgs-areas{
+  --kgs-sand:#C98B2B; --kgs-deep:#0F4C5C; --kgs-ink:#14262B; --kgs-muted:#51656B; --kgs-line:#E3E9EA;
+  font-family:'Figtree',system-ui,sans-serif;
+  padding:72px 20px;
+  background-color:#FFFDF8;
+  /* white veil on top keeps text readable; change the .86 to show more or less of the photo */
+  background-image:linear-gradient(rgba(11, 23, 39, 0.596),rgba(110, 106, 106, 0.46)),url("drilll2.webp");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:cover;
+}
+.kgs-areas, .kgs-areas *{box-sizing:border-box}
+.kgs-wrap{max-width:1100px;margin:0 auto}
+.kgs-head{max-width:640px;margin:0 auto 36px;text-align:center}
+.kgs-head h2{font-family:'Bricolage Grotesque',Georgia,serif;font-size:clamp(28px,4.5vw,44px);line-height:1.1;margin:0 0 14px;color:rgb(208, 207, 207);}
+.kgs-head p{margin:0;font-size:17px;line-height:1.6;color:rgb(186, 186, 186);}
+
+#kgs-map{height:460px;border-radius:16px;border:1px solid var(--kgs-line);box-shadow:0 10px 30px rgba(15,76,92,.15);z-index:0}
+@media(pointer:coarse){#kgs-map{touch-action:pan-y !important}}
+.kgs-pin{background:var(--kgs-deep);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.kgs-pin::after{content:"";position:absolute;inset:6px;background:#fff;border-radius:50%}
+.kgs-areas .kgs-label{font:600 12px 'Figtree',sans-serif;color:var(--kgs-deep);background:#fff;border:1px solid var(--kgs-line);border-radius:6px;padding:2px 7px;box-shadow:none}
+.kgs-areas .kgs-label:before{display:none}
+.kgs-areas .leaflet-popup-content{font-family:'Figtree',sans-serif;margin:10px 14px}
+
+.kgs-faq-title{font-family:'Bricolage Grotesque',Georgia,serif;font-size:clamp(22px,3.2vw,30px);margin:56px 0 24px;color:rgb(239, 239, 239);text-align:center}
+.kgs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.kgs-card{background:rgba(255,255,255,.94);border:1px solid var(--kgs-line);border-radius:14px;padding:26px;box-shadow:0 6px 20px rgba(15,76,92,.08)}
+.kgs-card h4{margin:0 0 10px;font-size:18px;line-height:1.35;color:var(--kgs-deep)}
+.kgs-card p{margin:0;line-height:1.65;color:var(--kgs-muted);font-size:15.5px}
+
+@media(min-width:701px){.kgs-grid .kgs-card:nth-child(3){grid-column:1/-1}}
+@media(max-width:700px){
+  .kgs-areas{padding:52px 16px}
+  #kgs-map{height:360px}
+  .kgs-grid{grid-template-columns:1fr}
+}
+</style>
+
+<section class="kgs-areas" id="service-areas">
+  <div class="kgs-wrap">
+    <div class="kgs-head">
+      <h2>We drill and deliver water in all 9 provinces</h2>
+      <p>From the Kalahari to the coast, Kalahari Groundwater Solutions serves homes, farms, mines and industry across South Africa, 24 hours a day, 7 days a week.</p>
+    </div>
+
+    <div id="kgs-map" role="region" aria-label="Map of South Africa showing our service provinces"></div>
+
+    <h3 class="kgs-faq-title">Good to know before you call</h3>
+
+    <div class="kgs-grid">
+      <div class="kgs-card">
+        <h4>Do you work in my province?</h4>
+        <p>Yes. We operate in all nine provinces: Eastern Cape, Free State, Gauteng, KwaZulu-Natal, Limpopo, Mpumalanga, Northern Cape, North West and Western Cape.</p>
+      </div>
+      <div class="kgs-card">
+        <h4>What services can you help with?</h4>
+        <p>Borehole drilling, groundwater surveys, pumps and installation, solar water systems, storage, filtration, casing, plus mining and HQ core drilling.</p>
+      </div>
+      <div class="kgs-card">
+        <h4>Can I reach you after hours?</h4>
+        <p>Yes. We are open 24/7. Call or WhatsApp on 083 700 0364 any time and we will respond as quickly as we can.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var el = document.getElementById('kgs-map');
+  if(!el || typeof L === 'undefined') return;
+
+  var touch = L.Browser.mobile || ('ontouchstart' in window);
+  var map = L.map(el,{scrollWheelZoom:false,dragging:!touch,touchZoom:false,doubleClickZoom:!touch,tap:false}).setView([-29.0,24.5],5);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:12, attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var provinces = [
+    ['Eastern Cape',-32.30,26.40],
+    ['Free State',-28.50,26.80],
+    ['Gauteng',-26.20,28.10],
+    ['KwaZulu-Natal',-28.90,30.90],
+    ['Limpopo',-23.60,29.50],
+    ['Mpumalanga',-25.60,30.40],
+    ['Northern Cape',-29.60,21.80],
+    ['North West',-26.70,25.60],
+    ['Western Cape',-33.30,20.80]
+  ];
+  var icon = L.divIcon({className:'',html:'<div class="kgs-pin" style="width:26px;height:26px;position:relative"></div>',iconSize:[26,26],iconAnchor:[13,26],popupAnchor:[0,-24]});
+  var pts = [];
+  provinces.forEach(function(p){
+    var m = L.marker([p[1],p[2]],{icon:icon,title:p[0],zIndexOffset:p[0]==='Gauteng'?1000:0}).addTo(map);
+    m.bindPopup('<strong>'+p[0]+'</strong><br>We serve this province 24/7');
+    if(p[0]==='Gauteng'){
+      m.bindTooltip('Gauteng: open 24/7',{permanent:true,direction:'top',offset:[0,-26],className:'kgs-label'});
+    }
+    pts.push([p[1],p[2]]);
+  });
+  map.fitBounds(pts,{padding:[40,40]});
+  setTimeout(function(){map.invalidateSize()},300);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="fixed-widgets">
+
+  <a href="https://wa.me/27835194814?text=Hi" class="fw-whatsapp" target="_blank" rel="noopener" aria-label="Chat with Global Air-Condition on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+
+
+<style>
+.fixed-widgets {
+
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .fixed-widgets a {
+    position: relative;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 26px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .fixed-widgets a:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  }
+
+  .fixed-widgets .fw-call {
+    background: #074f83;
+    font-size: 22px;
+  }
+
+  .fixed-widgets .fw-whatsapp {
+    background: #25d366;
+  }
+
+  /* Soft pulse on the WhatsApp button */
+  .fixed-widgets .fw-whatsapp::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #25d366;
+    z-index: -1;
+    animation: fw-pulse 2s ease-out infinite;
+  }
+
+  @keyframes fw-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 992px) {
+    .fixed-widgets {
+      right: 24px;
+      bottom: 24px;
+    }
+
+    .fixed-widgets a {
+      width: 58px;
+      height: 58px;
+      font-size: 30px;
+    }
+
+    .fixed-widgets .fw-call {
+      font-size: 24px;
+    }
+  }
+
+
+</style>
+
 </body>
 </html>
