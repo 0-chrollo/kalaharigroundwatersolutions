@@ -44,7 +44,7 @@ a{text-decoration:none}
   background-color: rgba(255, 255, 255, 0.26);
   padding: 12px;
   border-radius: 22px;
-  height:1.6rem;
+  height:1.3rem;
   width:auto;
 }
 
@@ -241,7 +241,7 @@ body{margin:0;
 .ab-points i{margin-top:3px;color:#2f9be0;font-size:20px}
 
 /* Calculator card */
-.calc{padding:15px;border-radius:22px;background:#fff;box-shadow:0 12px 48px rgba(11,42,74,.1)}
+.calc{padding:15px;border-radius:22px;background:#f1f1f1;box-shadow:0 12px 48px rgba(11,42,74,.1)}
 .calc h3{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.01em}
 
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #e6eef6}
@@ -289,12 +289,11 @@ body{margin:0;
         <li><i class="fa-solid fa-droplet"></i>Borehole drilling from R350 per metre</li>
         <li><i class="fa-solid fa-droplet"></i>Water purification and treatment</li>
         <li><i class="fa-solid fa-droplet"></i>Small rig available for tight access</li>
-        <li><i class="fa-solid fa-droplet"></i>Serving Gauteng, North West and Mpumalanga</li>
       </ul>
     </div>
 
     <div class="calc">
-      <h3>Estimate your borehole cost</h3>
+      <h3>Estimate your borehole cost <i class="fa-solid fa-droplet" style="color:rgb(52, 118, 231);"> </i></h3>
 
       <div class="row">
         <div class="lbl"><b>Drilling depth</b><span>R350 per metre</span></div>
@@ -390,6 +389,170 @@ body{margin:0;
   calc(true);
 })();
 </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+
+/* ===== SERVICES ===== */
+.svc{padding:30px 18px;background:radial-gradient(circle at 88% 8%,rgba(47,155,224,.35),transparent 45%),linear-gradient(165deg,#06172d 0%,#0b2d57 55%,#145a9e 100%);color:#fff;font-family:'Hanken Grotesk',Arial,sans-serif}
+.svc *{box-sizing:border-box}
+.svc-wrap{max-width:1180px;margin:0 auto}
+
+.svc-head{max-width:700px;margin:0 auto 56px;text-align:center}
+.svc-tag{display:inline-block;margin-bottom:16px;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,.12);color:#9bd2f7;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.svc-head h2{margin:0 0 18px;font-size:clamp(34px,6vw,54px);font-weight:500;line-height:1.05;letter-spacing:-.02em}
+.svc-head p{margin:0;color:#c3d8ee;font-size:18px;line-height:1.6}
+
+.svc-grid{display:grid;gap:64px 32px}
+.svc-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.svc-card h3{margin:0 0 26px;font-size:22px;font-weight:600;line-height:1.2}
+
+/* Circle image with offset white shadow */
+.svc-pic{position:relative;width:min(100%,230px);aspect-ratio:1;margin:0 0 30px;flex:none}
+.svc-pic::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.2);transform:translate(14px,10px);transition:transform .35s}
+.svc-card:hover .svc-pic::before{transform:translate(20px,14px)}
+.svc-circle{position:absolute;inset:0;overflow:hidden;border:4px solid #fff;border-radius:50%;background:linear-gradient(145deg,#1a6bb5,#0b2d57);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.svc-circle i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:62px}
+.svc-circle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.svc-card:hover .svc-circle img{transform:scale(1.07)}
+
+.svc-card p{margin:0 0 18px;color:#c3d8ee;font-size:16px;line-height:1.6}
+.svc-list{display:grid;gap:8px;margin:auto 0 0;padding:0;list-style:none}
+.svc-list li{color:#fff;font-size:15px;font-weight:500;line-height:1.4}
+.svc-list li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:#4db3f5;vertical-align:middle}
+
+@media(min-width:640px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1024px){
+  .svc{padding:100px 24px}
+  .svc-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+
+
+<section class="svc" id="services">
+  <div class="svc-wrap">
+
+    <div class="svc-head">
+      <h2>Groundwater solutions, start to finish.</h2>
+      <p>From borehole drilling and groundwater surveys to pumps, solar power and filtration.</p>
+    </div>
+
+    <div class="svc-grid">
+
+      <article class="svc-card">
+        <h3>Borehole Drilling</h3>
+        <div class="svc-pic">
+          <div class="svc-circle">
+            <i class="fa-solid fa-oil-well"></i>
+            <img src="drilll2.webp" alt="Borehole drilling rig at work" loading="lazy" onerror="this.remove()">
+          </div>
+        </div>
+        <p>Professional borehole drilling, with the survey and casing handled by the same team.</p>
+        <ul class="svc-list">
+          <li>Borehole drilling</li>
+          <li>Survey and groundwater investigation</li>
+          <li>Casing and construction</li>
+        </ul>
+      </article>
+
+      <article class="svc-card">
+        <h3>Mining and Core Drilling</h3>
+        <div class="svc-pic">
+          <div class="svc-circle">
+            <i class="fa-solid fa-mountain"></i>
+            <img src="drilll2.webp" alt="Core drilling on a mining site" loading="lazy" onerror="this.remove()">
+          </div>
+        </div>
+        <p>Exploration and core drilling, backed by support for mining, industrial and large-scale projects.</p>
+        <ul class="svc-list">
+          <li>Mining and exploration drilling</li>
+          <li>HQ core drilling</li>
+          <li>Mining, industrial and large-scale project support</li>
+        </ul>
+      </article>
+
+      <article class="svc-card">
+        <h3>Pumps, Solar and Storage</h3>
+        <div class="svc-pic">
+          <div class="svc-circle">
+            <i class="fa-solid fa-solar-panel"></i>
+            <img src="drilll2.webp" alt="Solar powered borehole pump and water tank" loading="lazy" onerror="this.remove()">
+          </div>
+        </div>
+        <p>Move water from the ground to where you need it, with pumps, solar power, storage and supply.</p>
+        <ul class="svc-list">
+          <li>Borehole pumps and installation</li>
+          <li>Solar powered water solutions</li>
+          <li>Water storage and infrastructure</li>
+          <li>Water supply and distribution</li>
+        </ul>
+      </article>
+
+      <article class="svc-card">
+        <h3>Filtration and Treatment</h3>
+        <div class="svc-pic">
+          <div class="svc-circle">
+            <i class="fa-solid fa-faucet-drip"></i>
+            <img src="drilll2.webp" alt="Water filtration and treatment system" loading="lazy" onerror="this.remove()">
+          </div>
+        </div>
+        <p>Filtration and treatment solutions for cleaner water at your home, farm or business.</p>
+        <ul class="svc-list">
+          <li>Water filtration and treatment</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
 
 
 
