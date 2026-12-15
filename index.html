@@ -767,6 +767,359 @@ body{margin:0;
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+
+
+ /* ===== FOOTER STYLES ===== */
+ .footer {
+  background:radial-gradient(circle at 88% 8%,rgba(47,155,224,.35),transparent 45%),linear-gradient(165deg,#06172d 0%,#0b2d57 55%,#145a9e 100%);
+  color: #fafafa;
+  padding: 3.5rem 1.25rem 1.5rem;
+  }
+
+  .footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  }
+
+  .footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  }
+
+  /* Headings */
+  .footer-heading {
+  position: relative;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.6rem;
+  }
+
+  .footer-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffffff;
+  }
+
+  .footer-heading-social {
+  margin-top: 1.75rem;
+  }
+
+  /* Brand */
+  .footer-logo {
+  display: inline-block;
+  margin-bottom: 1rem;
+  background-color: white;
+  border-radius: 30px;
+  padding:5px;
+  }
+
+  .footer-logo img {
+  width: 7rem;
+  height: auto;
+  display: block;
+  }
+
+  .footer-brand p {
+  color: #f0f0f0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  max-width: 380px;
+  margin: 0;
+  }
+
+  /* Links */
+  .footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  }
+
+  .footer-links a,
+  .contact-item a {
+  color: #f0f0f0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.25s ease, padding-left 0.25s ease;
+  }
+
+  .footer-links a:hover {
+  color: #ffffff;
+  padding-left: 6px;
+  }
+
+  .contact-item a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  }
+
+  /* Contact */
+  .contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  }
+
+  .contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: #f0f0f0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  }
+
+  .contact-item i {
+  flex: 0 0 18px;
+  margin-top: 0.2rem;
+  text-align: center;
+  color: #ffffff;
+  }
+
+  .footer-cta {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.4rem;
+  background: #148fd6;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  .footer-cta:hover {
+  background: #141414;
+  color: #ffffff;
+  transform: translateY(-2px);
+  }
+
+  /* Social */
+  .social-links {
+  display: flex;
+  gap: 0.75rem;
+  }
+
+  .social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #148fd6;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  }
+
+  .social-icon:hover {
+  background: #141414;
+  color: #ffffff;
+  transform: translateY(-3px);
+  }
+
+  .social-icon i {
+  font-size: 1.2rem;
+  }
+
+  /* Bottom bar */
+  .footer-bottom {
+  max-width: 1280px;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  text-align: center;
+  color: #e6e6e6;
+  font-size: 0.85rem;
+  }
+
+  .footer-bottom p {
+  margin: 0;
+  }
+
+  /* Focus states */
+  .footer a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 3px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (min-width: 640px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  }
+
+  @media (min-width: 1024px) {
+  .footer-container {
+    grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+    gap: 3rem;
+  }
+  }
+</style>
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Company Info -->
+    <div class="footer-section footer-brand">
+      <a href="index.html" class="footer-logo" aria-label="Kalahari Groundwater Solutions home">
+        <img src="kalogo1.png" alt="Kalahari Groundwater Solutions logo" width="112" loading="lazy">
+      </a>
+
+      <p>
+        Kalahari Groundwater Solutions provides professional borehole drilling, pumps, solar water solutions, storage and filtration for homes, farms, businesses and mines in all 9 provinces. We are open 24/7.
+      </p>
+
+      <h3 class="footer-heading footer-heading-social">Follow Us</h3>
+      <div class="social-links">
+        <!-- Replace the # below with their Facebook page link -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Kalahari Groundwater Solutions on Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-section">
+      <h3 class="footer-heading">Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="projects.html">Our Work</a></li>
+        <li><a href="index.html#areas">Service Areas</a></li>
+        <li><a href="contact.html">Get A Quote</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-section">
+      <h3 class="footer-heading">Our Services</h3>
+      <ul class="footer-links">
+        <li><a href="index.html#services">Borehole Drilling</a></li>
+        <li><a href="index.html#services">Survey and Groundwater Investigation</a></li>
+        <li><a href="index.html#services">Casing and Construction</a></li>
+        <li><a href="index.html#services">Mining and Core Drilling</a></li>
+        <li><a href="index.html#services">Pumps and Installation</a></li>
+        <li><a href="index.html#services">Solar Water Solutions</a></li>
+        <li><a href="index.html#services">Water Storage and Supply</a></li>
+        <li><a href="index.html#services">Filtration and Treatment</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="footer-section">
+      <h3 class="footer-heading">Contact Us</h3>
+      <ul class="contact-info">
+        <li class="contact-item">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          <a href="https://wa.me/27837000364">083 700 0364</a>
+        </li>
+        <li class="contact-item">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <a href="mailto:kalaharigroundwatersolutions@gmail.com">kalaharigroundwatersolutions@gmail.com</a>
+        </li>
+        <li class="contact-item">
+          <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+          <span>Serving all 9 provinces</span>
+        </li>
+        <li class="contact-item">
+          <i class="fa-solid fa-clock" aria-hidden="true"></i>
+          <span>Open 24/7</span>
+        </li>
+      </ul>
+      <a href="index.html#cal" class="footer-cta">Quick Estimate</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Kalahari Groundwater Solutions. All rights reserved.</p>
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <div class="fixed-widgets">
 
   <a href="https://wa.me/27835194814?text=Hi" class="fw-whatsapp" target="_blank" rel="noopener" aria-label="Chat with Global Air-Condition on WhatsApp">
