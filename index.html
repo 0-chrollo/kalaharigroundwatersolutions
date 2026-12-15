@@ -10,120 +10,126 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
-a{text-decoration:none}
-
-/* Buttons */
-.btn{display:inline-block;padding:14px 30px;border:2px solid transparent;border-radius:25px;background:#ff6a00;color:#fff;font-size:17px;font-weight:600;line-height:1.2;white-space:nowrap;transition:transform .2s,background .2s,color .2s}
-.btn:hover{transform:translateY(-2px);background:#021a29}
-
-.btn-sm{
-  padding:5px 10px;
-  border:3px solid #769fb7;
-  border-radius:17px;
-  background: #148fd6;
-  color:#ebebeb;
-  font-size:15px;
-
-}
-.btn-sm:hover{background:#000;color:#ff6a00}
-
-/* Nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;transition:background .3s,box-shadow .3s}
-.nav.scrolled,.nav.menu-open{background:#ffffff}
-.nav.scrolled{box-shadow:0 3px 14px rgba(0,0,0,.28)}
-.nav-inner{display:flex;align-items:center;gap:10px;max-width:1100px;height:65px;margin:0 auto;padding:0 14px 0 20px}
-
-.nav-logo{
-  display:flex;
-  align-items:center;
-  gap:8px;margin-right:auto;
-  color:#fff;font:700 22px/1 'Barlow Condensed',Arial,sans-serif;
-  letter-spacing:.5px;
-}
-.nav-logo img{
-  background-color: rgba(255, 255, 255, 0.26);
-  padding: 12px;
-  border-radius: 22px;
-  height:1.3rem;
-  width:auto;
-}
-
-/* Burger */
-.nav-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}
-.nav-burger span{height:3px;background:#27a9ff;border-radius:2px;transition:transform .3s,opacity .25s}
-.nav-burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-.nav-burger.open span:nth-child(2){opacity:0}
-.nav-burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-
-/* Mobile menu */
-.nav-menu{position:absolute;top:64px;left:0;right:0;display:flex;flex-direction:column;max-height:0;padding:0 20px;overflow:hidden;visibility:hidden;background:#101317;transition:max-height .35s,padding .35s,visibility 0s linear .35s}
-.nav-menu.open{max-height:320px;padding:6px 20px 16px;visibility:visible;transition:max-height .35s,padding .35s,visibility 0s}
-.nav-menu a{padding:14px 0;border-bottom:1px solid rgba(255,119,0,.064);color:#fff;transition:color .2s,padding-left .2s}
-.nav-menu a:last-child{border-bottom:0}
-.nav-menu a:hover{padding-left:6px;color:#ff6a00}
-
-/* Desktop */
-@media(min-width:960px){
-  .nav-inner{gap:28px;padding:0 20px}
-  .nav-burger{display:none}
-  .nav-logo{margin-right:0;gap:10px;font-size:32px}
-  .nav-menu{position:static;flex-direction:row;gap:30px;max-height:none;margin-left:auto;padding:0;overflow:visible;visibility:visible;background:none}
-  .nav-menu a{padding:0;border:0}
-  .nav-menu a:hover{padding-left:0}
-}
-</style>
-</head>
-
-<body id="top">
-
-<header class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="#top" class="nav-logo" aria-label="WorkMark home">
-      <img src="kalogo1.png" alt="" width="36" height="36">
-      <span></span>
-    </a>
-
-    <nav class="nav-menu" id="navMenu" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact Us</a>
-    </nav>
-
-    <a href="contact.html" class="btn btn-sm nav-cta">Get A Quote <i class="fa-solid fa-angles-right"></i></a>
-
-    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<script>
-    
-(function () {
-  var nav = document.getElementById('nav'),
-      burger = document.getElementById('navBurger'),
-      menu = document.getElementById('navMenu');
-
-  function setMenu(open) {
-    menu.classList.toggle('open', open);
-    burger.classList.toggle('open', open);
-    nav.classList.toggle('menu-open', open);
-    burger.setAttribute('aria-expanded', open);
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  a{text-decoration:none}
+  
+  /* Buttons */
+  .btn{display:inline-block;padding:14px 30px;border:2px solid transparent;border-radius:25px;background:#ff6a00;color:#fff;font-size:17px;font-weight:600;line-height:1.2;white-space:nowrap;transition:transform .2s,background .2s,color .2s}
+  .btn:hover{transform:translateY(-2px);background:#021a29}
+  
+  .btn-sm{
+    padding:5px 10px;
+    border:3px solid #769fb7;
+    border-radius:17px;
+    background: #148fd6;
+    color:#ebebeb;
+    font-size:15px;
+  
   }
-  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 10); }
-
-  burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
-  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setMenu(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth >= 960) setMenu(false); });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
-
-
-</script>
+  .btn-sm:hover{background:#000;color:#ff6a00}
+  
+  /* Nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;transition:background .3s,box-shadow .3s}
+  .nav.scrolled,.nav.menu-open{background:#ffffff;}
+  .nav.scrolled{box-shadow:0 3px 14px rgba(0,0,0,.28)}
+  .nav-inner{display:flex;align-items:center;gap:10px;max-width:1100px;height:65px;margin:0 auto;padding:0 14px 0 20px}
+  
+  .nav-logo{
+    display:flex;
+    align-items:center;
+    gap:8px;margin-right:auto;
+    color:#fff;font:700 22px/1 'Barlow Condensed',Arial,sans-serif;
+    letter-spacing:.5px;
+  }
+  .nav-logo img{
+    background-color: rgba(255, 255, 255, 0.26);
+    padding: 12px;
+    border-radius: 22px;
+    height:1.3rem;
+    width:auto;
+  }
+  
+  /* Burger */
+  .nav-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}
+  .nav-burger span{height:3px;background:#27a9ff;border-radius:2px;transition:transform .3s,opacity .25s}
+  .nav-burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .nav-burger.open span:nth-child(2){opacity:0}
+  .nav-burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  
+  /* Mobile menu */
+  .nav-menu.open a{color:rgb(12, 51, 91);}
+  .nav-menu{position:absolute;top:64px;left:0;right:0;display:flex;flex-direction:column;max-height:0;padding:0 20px;overflow:hidden;visibility:hidden;background:#ffffff;transition:max-height .35s,padding .35s,visibility 0s linear .35s}
+  .nav-menu.open {max-height:320px;padding:6px 20px 16px;visibility:visible; transition:max-height .35s,padding .35s,visibility 0s}
+  .nav-menu a{padding:14px 0;border-bottom:1px solid rgba(255,119,0,.064);transition:color .2s,padding-left .2s}
+  .nav-menu a:last-child{border-bottom:0}
+  .nav-menu a:hover{padding-left:6px;color:#ff6a00}
+  
+  /* Desktop */
+  @media(min-width:960px){
+     .nav-menu a {color:white;}
+    .nav-inner{gap:28px;padding:0 20px}
+    .nav-burger{display:none}
+    .nav-logo{margin-right:0;gap:10px;font-size:32px}
+    .nav-menu{position:static;flex-direction:row;gap:30px;max-height:none;margin-left:auto;padding:0;overflow:visible;visibility:visible;background:none}
+    .nav-menu.open + a{padding:0;border:0; color:rgb(7, 61, 116);}
+    .nav-menu a:hover{padding-left:0}
+  
+    /* NEW: after scrolling the nav is white, so links turn blue */
+    .nav.scrolled .nav-menu a{color:rgb(12, 51, 91);}
+    .nav.scrolled .nav-menu a:hover{color:#ff6a00;}
+  }
+  </style>
+  </head>
+  
+  <body id="top">
+  
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo" aria-label="WorkMark home">
+        <img src="kalogo1.png" alt="" width="36" height="36">
+        <span></span>
+      </a>
+  
+      <nav class="nav-menu" id="navMenu" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+  
+      <a href="contact.html" class="btn btn-sm nav-cta">Get A Quote <i class="fa-solid fa-angles-right"></i></a>
+  
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  
+  <script>
+      
+  (function () {
+    var nav = document.getElementById('nav'),
+        burger = document.getElementById('navBurger'),
+        menu = document.getElementById('navMenu');
+  
+    function setMenu(open) {
+      menu.classList.toggle('open', open);
+      burger.classList.toggle('open', open);
+      nav.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', open);
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 10); }
+  
+    burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 960) setMenu(false); });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+  
+  
+  </script>
 
 
 
@@ -269,7 +275,7 @@ body{margin:0;
 
 @media(min-width:960px){
   .ab{
-    padding:90px 24px;
+    padding:20px 24px;
   }
   .ab-wrap{grid-template-columns:1fr 460px;gap:56px;align-items:start}
   .calc{padding:24px}
@@ -562,10 +568,6 @@ body{margin:0;
 
 
 
-
-
-
-
 <!-- ===== Kalahari Service Areas section: paste where you want it ===== -->
 
 <!-- Leaflet CSS (required, load once on the page) -->
@@ -574,25 +576,23 @@ body{margin:0;
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-/* Variables are scoped to this section only, so nothing else on your site is affected */
 .kgs-areas{
   --kgs-sand:#C98B2B; --kgs-deep:#0F4C5C; --kgs-ink:#14262B; --kgs-muted:#51656B; --kgs-line:#E3E9EA;
   font-family:'Figtree',system-ui,sans-serif;
-  padding:72px 20px;
+  padding:64px 16px;
   background-color:#FFFDF8;
-  /* white veil on top keeps text readable; change the .86 to show more or less of the photo */
   background-image:linear-gradient(rgba(11, 23, 39, 0.596),rgba(110, 106, 106, 0.46)),url("drilll2.webp");
   background-repeat:no-repeat;
   background-position:center;
   background-size:cover;
 }
 .kgs-areas, .kgs-areas *{box-sizing:border-box}
-.kgs-wrap{max-width:1100px;margin:0 auto}
+.kgs-wrap{max-width:1240px;margin:0 auto}
 .kgs-head{max-width:640px;margin:0 auto 36px;text-align:center}
 .kgs-head h2{font-family:'Bricolage Grotesque',Georgia,serif;font-size:clamp(28px,4.5vw,44px);line-height:1.1;margin:0 0 14px;color:rgb(208, 207, 207);}
 .kgs-head p{margin:0;font-size:17px;line-height:1.6;color:rgb(186, 186, 186);}
 
-#kgs-map{height:460px;border-radius:16px;border:1px solid var(--kgs-line);box-shadow:0 10px 30px rgba(15,76,92,.15);z-index:0}
+#kgs-map{min-height:460px;border-radius:16px;border:1px solid var(--kgs-line);box-shadow:0 10px 30px rgba(15,76,92,.15);z-index:0}
 @media(pointer:coarse){#kgs-map{touch-action:pan-y !important}}
 .kgs-pin{background:var(--kgs-deep);border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .kgs-pin::after{content:"";position:absolute;inset:6px;background:#fff;border-radius:50%}
@@ -600,16 +600,27 @@ body{margin:0;
 .kgs-areas .kgs-label:before{display:none}
 .kgs-areas .leaflet-popup-content{font-family:'Figtree',sans-serif;margin:10px 14px}
 
-.kgs-faq-title{font-family:'Bricolage Grotesque',Georgia,serif;font-size:clamp(22px,3.2vw,30px);margin:56px 0 24px;color:rgb(239, 239, 239);text-align:center}
-.kgs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.kgs-card{background:rgba(255,255,255,.94);border:1px solid var(--kgs-line);border-radius:14px;padding:26px;box-shadow:0 6px 20px rgba(15,76,92,.08)}
-.kgs-card h4{margin:0 0 10px;font-size:18px;line-height:1.35;color:var(--kgs-deep)}
-.kgs-card p{margin:0;line-height:1.65;color:var(--kgs-muted);font-size:15.5px}
+.kgs-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.kgs-side{display:flex;flex-direction:column}
+.kgs-faq-title{font-family:'Bricolage Grotesque',Georgia,serif;font-size:clamp(22px,2.6vw,28px);margin:0 0 16px;color:rgb(239, 239, 239);text-align:left}
 
-@media(min-width:701px){.kgs-grid .kgs-card:nth-child(3){grid-column:1/-1}}
+/* 2 x 2 on desktop, equal-height cards, aligned top to bottom */
+.kgs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:16px;flex:1}
+.kgs-card{background:rgba(255,255,255,.94);border:1px solid var(--kgs-line);border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(15,76,92,.08)}
+.kgs-card h4{margin:0 0 8px;font-size:17px;line-height:1.35;color:var(--kgs-deep)}
+.kgs-card p{margin:0;line-height:1.65;color:var(--kgs-muted);font-size:14.5px}
+
+/* if a card is ever removed and one is left alone on the last row, it spans full width */
+@media(min-width:701px){.kgs-grid .kgs-card:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:900px){
+  .kgs-layout{grid-template-columns:1fr}
+  #kgs-map{min-height:0;height:380px}
+  .kgs-faq-title{text-align:center;margin-top:12px}
+}
 @media(max-width:700px){
-  .kgs-areas{padding:52px 16px}
-  #kgs-map{height:360px}  .kgs-grid{grid-template-columns:1fr}
+  .kgs-areas{padding:48px 14px}
+  #kgs-map{height:340px}
+  .kgs-grid{grid-template-columns:1fr}
 }
 </style>
 
@@ -620,8 +631,10 @@ body{margin:0;
       <p>From the Kalahari to the coast, Kalahari Groundwater Solutions serves homes, farms, mines and industry across South Africa, 24 hours a day, 7 days a week.</p>
     </div>
 
+    <div class="kgs-layout">
     <div id="kgs-map" role="region" aria-label="Map of South Africa showing our service provinces"></div>
 
+    <div class="kgs-side">
     <h3 class="kgs-faq-title">Good to know before you call</h3>
 
     <div class="kgs-grid">
@@ -637,6 +650,12 @@ body{margin:0;
         <h4>Can I reach you after hours?</h4>
         <p>Yes. We are open 24/7. Call or WhatsApp on 083 700 0364 any time and we will respond as quickly as we can.</p>
       </div>
+      <div class="kgs-card">
+        <h4>Do you handle mining and large projects?</h4>
+        <p>Yes. We provide mining and exploration drilling, HQ core drilling, and support for mining, industrial and large-scale water projects.</p>
+      </div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -678,9 +697,6 @@ body{margin:0;
   setTimeout(function(){map.invalidateSize()},300);
 })();
 </script>
-
-
-
 
 
 
