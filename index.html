@@ -25,7 +25,7 @@
     font-size:15px;
   
   }
-  .btn-sm:hover{background:#000;color:#ff6a00}
+  .btn-sm:hover{background:#ffffff;color:#1290d9}
   
   /* Nav */
   .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:transparent;transition:background .3s,box-shadow .3s}
@@ -50,7 +50,9 @@
   
   /* Burger */
   .nav-burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:10px;background:none;border:0;cursor:pointer}
-  .nav-burger span{height:3px;background:#27a9ff;border-radius:2px;transition:transform .3s,opacity .25s}
+  .nav-burger span{height:3px;background:#fff;border-radius:2px;transition:transform .3s,opacity .25s,background .3s}
+  .nav.scrolled .nav-burger span,
+  .nav.menu-open .nav-burger span{background:#27a9ff}
   .nav-burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
   .nav-burger.open span:nth-child(2){opacity:0}
   .nav-burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
@@ -188,7 +190,7 @@ body{margin:0;
   border:3px solid #87bdda;
   border-radius:25px;
 }
-.hero-quote:hover{background:#ff6a00}
+.hero-quote:hover{background:#ffffff; color:rgb(26, 159, 236);}
 .hero-est i{color:#0790d9;transition:transform .2s}
 .hero-est:hover i{transform:translateX(5px)}
 
@@ -567,7 +569,6 @@ body{margin:0;
 
 
 
-
 <!-- ===== Kalahari Service Areas section: paste where you want it ===== -->
 
 <!-- Leaflet CSS (required, load once on the page) -->
@@ -621,6 +622,8 @@ body{margin:0;
   .kgs-areas{padding:48px 14px}
   #kgs-map{height:340px}
   .kgs-grid{grid-template-columns:1fr}
+  /* hide the 4th card on mobile */
+  .kgs-grid .kgs-card:nth-child(4){display:none}
 }
 </style>
 
