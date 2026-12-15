@@ -221,6 +221,28 @@ body{margin:0;
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <style>
 
 
@@ -250,7 +272,7 @@ body{margin:0;
 .calc{padding:15px;border-radius:8px;background:#efefef;box-shadow:0 12px 48px rgba(5, 21, 36, 0.267)}
 .calc h3{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.01em}
 
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #e6eef6}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #e6eef6}
 .lbl b{display:block;font-size:16px;font-weight:600}
 .lbl span{color:#1b6fb0;font-size:13px;font-weight:600}
 .stp{display:flex;align-items:center;gap:4px}
@@ -263,13 +285,17 @@ body{margin:0;
 .num input{flex:1;width:100%;min-width:0;padding:4px 4px 4px 8px;border:0;background:transparent;color:#0b2a4a;font:700 20px 'Hanken Grotesk',Arial,sans-serif;text-align:right;outline:0;-moz-appearance:textfield}
 .num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{margin:0;-webkit-appearance:none}
 .num em{margin-left:3px;color:#5b6f82;font-size:14px;font-style:normal;font-weight:600}
-.hint{margin:2px 0 0;color:#5b6f82;font-size:13px}
+
+.tgl{display:flex;padding:4px;border-radius:12px;background:#e2e8ee}
+.tgl button{padding:9px 14px;border:0;border-radius:9px;background:transparent;color:#41566b;font:600 14px 'Hanken Grotesk',Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.tgl button[aria-pressed=true]{background:#fff;color:#0b2a4a;box-shadow:0 2px 8px rgba(11,42,74,.14)}
+.hint{margin:2px 0 0;color:#5b6f82;font-size:13px;line-height:1.5}
 
 /* Total */
 .total{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding:20px;border-radius:12px;background:linear-gradient(160deg,#092d50,#0a5e9e);color:#fff}
 .total small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
 .total strong{display:block;margin-top:4px;font-size:40px;font-weight:700;line-height:1;white-space:nowrap}
-.sum{margin-top:6px;color:#b9d3ea;font-size:13px}
+.sum{max-width:230px;margin-top:6px;color:#b9d3ea;font-size:13px;line-height:1.4}
 .wa{display:flex;flex:1;align-items:center;justify-content:center;gap:10px;min-width:190px;padding:15px 18px;border-radius:40px;background:#1cb454;color:#e9eef2;font-size:16px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
 .wa:hover{background:#3ee27c;transform:translateY(-2px)}
 .wa i{font-size:21px}
@@ -290,11 +316,11 @@ body{margin:0;
 
     <div class="ab-info">
       <h2>Clean water, from drilling to drinking.</h2>
-      <p>Letco Solutions drills boreholes and treats water for homes and businesses across Gauteng, North West and Mpumalanga. You get a clear estimate up front, and we confirm the final price in your quote.</p>
+      <p>Kalahari Groundwater Solutions drills boreholes and installs complete water systems for homes, farms, businesses and mines in all 9 provinces. Pick a depth, see your price straight away and book on WhatsApp.</p>
       <ul class="ab-points">
-        <li><i class="fa-solid fa-droplet"></i>Borehole drilling from R350 per metre</li>
-        <li><i class="fa-solid fa-droplet"></i>Water purification and treatment</li>
-        <li><i class="fa-solid fa-droplet"></i>Small rig available for tight access</li>
+        <li><i class="fa-solid fa-droplet"></i>Drilling, casing and survey in one package</li>
+        <li><i class="fa-solid fa-droplet"></i>Full combos with pump, JoJo tank and installation</li>
+        <li><i class="fa-solid fa-droplet"></i>No deposit, pay when the rig arrives</li>
       </ul>
     </div>
 
@@ -302,29 +328,19 @@ body{margin:0;
       <h3>Estimate your borehole cost <i class="fa-solid fa-droplet" style="color:rgb(52, 118, 231);"> </i></h3>
 
       <div class="row">
-        <div class="lbl"><b>Drilling depth</b><span>R350 per metre</span></div>
+        <div class="lbl"><b>Drilling depth</b><span>40 to 100 m, 6 m casing included</span></div>
         <div class="stp">
-          <button type="button" class="step" data-t="depth" data-d="-5" aria-label="Drill 5 m less">&minus;</button>
-          <div class="num"><input type="number" id="depth" value="40" min="0" inputmode="numeric" aria-label="Drilling depth in metres"><em>m</em></div>
-          <button type="button" class="step" data-t="depth" data-d="5" aria-label="Drill 5 m more">+</button>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="lbl"><b>Steel casing</b><span>R600 per metre</span></div>
-        <div class="stp">
-          <button type="button" class="step" data-t="steel" data-d="-1" aria-label="Less steel casing">&minus;</button>
-          <div class="num"><input type="number" id="steel" value="6" min="0" inputmode="numeric" aria-label="Steel casing in metres"><em>m</em></div>
-          <button type="button" class="step" data-t="steel" data-d="1" aria-label="More steel casing">+</button>
+          <button type="button" id="minus" aria-label="Drill 10 m less">&minus;</button>
+          <div class="num"><input type="number" id="depth" value="40" min="40" max="100" step="10" inputmode="numeric" aria-label="Drilling depth in metres"><em>m</em></div>
+          <button type="button" id="plus" aria-label="Drill 10 m more">+</button>
         </div>
       </div>
 
       <div class="row" style="border-bottom:0">
-        <div class="lbl"><b>PVC casing</b><span>R150 per metre</span></div>
-        <div class="stp">
-          <button type="button" class="step" data-t="pvc" data-d="-1" aria-label="Less PVC casing">&minus;</button>
-          <div class="num"><input type="number" id="pvc" value="0" min="0" inputmode="numeric" aria-label="PVC casing in metres"><em>m</em></div>
-          <button type="button" class="step" data-t="pvc" data-d="1" aria-label="More PVC casing">+</button>
+        <div class="lbl"><b>Package</b><span>Full combo adds installation</span></div>
+        <div class="tgl">
+          <button type="button" data-k="drill" aria-pressed="false">Drilling</button>
+          <button type="button" data-k="full" aria-pressed="true">Full combo</button>
         </div>
       </div>
 
@@ -338,7 +354,7 @@ body{margin:0;
         </div>
         <a href="#" class="wa" id="wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</a>
       </div>
-      <p class="note">Drilling and casing only. The final price depends on your site and ground conditions, and we confirm it in your quote.</p>
+      <p class="note">Additional casing may be required and the mobilisation fee depends on your location. No deposit, pay when the rig arrives. <span id="valid">Prices valid until 20 December 2026.</span></p>
     </div>
 
   </div>
@@ -346,55 +362,56 @@ body{margin:0;
 
 <script>
 (function(){
+  var D=[40,50,60,70,80,90,100];
+  var P={
+    drill:[24080,28480,32880,37280,41680,46080,55480],
+    full:[49200,59200,69200,79200,89200,99200,109200]
+  };
+  var INC={
+    drill:'Drilling, 6 m casing and a groundwater survey.',
+    full:'Includes drilling, casing and survey, plus a 2000L JoJo tank, borehole pump, cables, pipe, filter, pressure pump, control box and installation.'
+  };
+  var WA='27837000364',pack='full',idx=0;
   var $=function(i){return document.getElementById(i)};
-  var fmt=function(n){return 'R'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
-  var WA='27783782121';
+  var fmt=function(n){return 'R'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
+  var inp=$('depth'),segs=document.querySelectorAll('.tgl button');
 
-  function calc(fix){
-    var d=Math.max(0,+$('depth').value||0);
-    var s=Math.min(d,Math.max(0,+$('steel').value||0));
-    var p=Math.min(d-s,Math.max(0,+$('pvc').value||0));
-    if(fix){$('depth').value=d;$('steel').value=s;$('pvc').value=p}
-    $('hint').textContent='Casing: '+(s+p)+' m of '+d+' m used (steel + PVC)';
-    document.querySelectorAll('.step[data-d="1"]').forEach(function(b){b.disabled=(s+p)>=d});
-
-    var dc=d*350,sc=s*600,pc=p*150,t=dc+sc+pc;
+  function render(setInput){
+    var t=P[pack][idx];
+    var base=D[idx]+' m drilling + 6 m casing + survey';
+    if(setInput)inp.value=D[idx];
+    $('minus').disabled=idx===0;
+    $('plus').disabled=idx===D.length-1;
+    segs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===pack)});
+    $('hint').textContent=INC[pack];
     $('total').textContent=fmt(t);
-
-    var sum='Drilling '+fmt(dc);
-    if(s)sum+=' + Steel '+fmt(sc);
-    if(p)sum+=' + PVC '+fmt(pc);
-    $('sum').textContent=sum;
-
-    var msg='Hi Letco Solutions, I would like a quote for a borehole. Drilling: '+d+' m.';
-    if(s)msg+=' Steel casing: '+s+' m.';
-    if(p)msg+=' PVC casing: '+p+' m.';
-    msg+=' Estimated total: '+fmt(t)+'.';
+    $('sum').textContent='Combo '+(idx+1)+' · '+base+(pack==='full'?' + installation':'');
+    var msg='Hi Kalahari Groundwater Solutions, I would like to book Combo '+(idx+1)+' ('+base+(pack==='full'?', with installation and accessories':'')+'). Price shown: '+fmt(t)+'.';
     $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   }
 
-  ['depth','steel','pvc'].forEach(function(i){
-    var el=$(i);
-    el.addEventListener('focus',function(){el.select()});
-    el.addEventListener('input',function(){
-      if(i!=='depth'){
-        var d=+$('depth').value||0,o=Math.min(d,+$(i==='steel'?'pvc':'steel').value||0);
-        if(+el.value>d-o)el.value=Math.max(0,d-o);
-      }
-      calc(false);
-    });
-    el.addEventListener('change',function(){calc(true)});
+  $('minus').addEventListener('click',function(){idx=Math.max(0,idx-1);render(true)});
+  $('plus').addEventListener('click',function(){idx=Math.min(D.length-1,idx+1);render(true)});
+  segs.forEach(function(b){b.addEventListener('click',function(){pack=b.dataset.k;render(false)})});
+
+  inp.addEventListener('focus',function(){inp.select()});
+  inp.addEventListener('input',function(){
+    var i=D.indexOf(+inp.value);
+    if(i>-1){idx=i;render(false)}
   });
-  document.querySelectorAll('.step').forEach(function(b){
-    b.addEventListener('click',function(){
-      var el=$(b.dataset.t);
-      el.value=Math.max(0,(+el.value||0)+ +b.dataset.d);
-      calc(true);
-    });
+  inp.addEventListener('change',function(){
+    var v=Math.round((+inp.value||40)/10)*10;
+    idx=D.indexOf(Math.min(100,Math.max(40,v)));
+    render(true);
   });
-  calc(true);
+
+  if(Date.now()>new Date('2026-12-21T00:00:00+02:00')){
+    $('valid').textContent='These prices were valid until 20 December 2026. Please confirm the current price on WhatsApp.';
+  }
+  render(true);
 })();
 </script>
+
 
 
 
